@@ -1,0 +1,411 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-5 section-title">Контакты</h1>
+
+    <!-- Информационные карточки -->
+    <div class="row mb-5">
+        <div class="col-md-3">
+            <div class="info-card text-center p-4 animate-fade-up">
+                <i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                <h4>Адрес</h4>
+                <p>г. Москва, ул. Тверская, д. 1<br>Бизнес-центр "Тверской"</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="info-card text-center p-4 animate-fade-up-delay">
+                <i class="fas fa-phone fa-2x text-primary mb-3"></i>
+                <h4>Телефон</h4>
+                <p><a href="tel:+74951234567">+7 (495) 123-45-67</a><br>
+                <a href="tel:+74959876543">+7 (495) 987-65-43</a></p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="info-card text-center p-4 animate-fade-up-delay-2">
+                <i class="fas fa-envelope fa-2x text-primary mb-3"></i>
+                <h4>Email</h4>
+                <p><a href="mailto:info@tours.ru">info@tours.ru</a><br>
+                <a href="mailto:support@tours.ru">support@tours.ru</a></p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="info-card text-center p-4 animate-fade-up-delay-3">
+                <i class="fas fa-clock fa-2x text-primary mb-3"></i>
+                <h4>Режим работы</h4>
+                <p>Пн-Пт: 9:00 - 20:00<br>
+                Сб-Вс: 10:00 - 18:00<br>
+                <small class="text-muted">Без перерыва</small></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Контактная форма -->
+        <div class="col-md-4">
+            <div class="contact-form-container">
+                <div class="card animate-fade-in">
+                    <div class="card-body">
+                        <h3 class="card-title mb-4">Напишите нам</h3>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Ваше имя</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Телефон</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="+7 (___) ___-__-__">
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Тема</label>
+                                <select class="form-select" id="subject" required>
+                                    <option value="">Выберите тему</option>
+                                    <option value="booking">Бронирование тура</option>
+                                    <option value="question">Вопрос по туру</option>
+                                    <option value="feedback">Отзыв</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Сообщение</label>
+                                <textarea class="form-control" id="message" rows="4" required></textarea>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="privacy" required>
+                                <label class="form-check-label" for="privacy">Я согласен с <a href="/privacy">политикой конфиденциальности</a></label>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Отправить сообщение</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Социальные сети -->
+                <div class="social-networks mt-4">
+                    <div class="card animate-fade-in-delay">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">Мы в социальных сетях</h3>
+                            <div class="d-flex flex-column gap-3">
+                                <a href="https://vk.com/tours" target="_blank" class="social-link">
+                                    <i class="fab fa-vk"></i>
+                                    <span>ВКонтакте</span>
+                                    <small class="text-muted">Следите за нашими новостями и акциями</small>
+                                </a>
+                                <a href="https://t.me/tours_bot" target="_blank" class="social-link">
+                                    <i class="fab fa-telegram"></i>
+                                    <span>Telegram</span>
+                                    <small class="text-muted">Мгновенные уведомления о горящих турах</small>
+                                </a>
+                                <a href="https://wa.me/74951234567" target="_blank" class="social-link">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <span>WhatsApp</span>
+                                    <small class="text-muted">Быстрая связь с менеджером</small>
+                                </a>
+                                <a href="https://instagram.com/tours" target="_blank" class="social-link">
+                                    <i class="fab fa-instagram"></i>
+                                    <span>Instagram</span>
+                                    <small class="text-muted">Фото и видео из путешествий</small>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карта и дополнительная информация -->
+        <div class="col-md-8">
+            <div class="map-container mb-4">
+                <div class="card animate-fade-in">
+                    <div class="card-body p-0">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.430481195993!2d37.615310315901474!3d55.75581998055754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a50b315e573%3A0xa886bf5a3d9b2e68!2z0JzQvtGB0LrQvtCy0YHQutC40Lkg0JrRgNC10LzQu9GM!5e0!3m2!1sru!2sru!4v1647881234567!5m2!1sru!2sru" 
+                            width="100%" 
+                            height="450" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дополнительная информация -->
+            <div class="additional-info">
+                <div class="card animate-fade-in-delay">
+                    <div class="card-body">
+                        <h3 class="card-title mb-4">Как нас найти</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-subway me-2"></i>На метро</h5>
+                                <p>Ближайшие станции метро:<br>
+                                - Тверская (2 минуты пешком)<br>
+                                - Пушкинская (5 минут пешком)<br>
+                                - Чеховская (7 минут пешком)</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-car me-2"></i>На машине</h5>
+                                <p>Удобная парковка:<br>
+                                - Подземный паркинг (2 часа бесплатно)<br>
+                                - Уличная парковка (оплата почасовая)<br>
+                                - Парковка для клиентов (бесплатно)</p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h5><i class="fas fa-info-circle me-2"></i>Дополнительная информация</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Бесплатный Wi-Fi в офисе</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Зона ожидания с кофе и печеньем</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Доступ для маломобильных граждан</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Возможность онлайн-консультации</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Бесплатная печать документов</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Детская игровая зона</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --text-color: #2c3e50;
+    --light-bg: #f8f9fa;
+    --dark-bg: #2c3e50;
+    --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    --hover-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    --transition-speed: 0.3s;
+}
+
+.section-title {
+    color: var(--primary-color);
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: var(--secondary-color);
+}
+
+.info-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    transition: all var(--transition-speed) ease;
+    height: 100%;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--hover-shadow);
+}
+
+.info-card i {
+    color: var(--secondary-color);
+    transition: transform var(--transition-speed) ease;
+}
+
+.info-card:hover i {
+    transform: scale(1.1);
+}
+
+.info-card a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color var(--transition-speed) ease;
+}
+
+.info-card a:hover {
+    color: var(--secondary-color);
+}
+
+.contact-form-container .card,
+.social-networks .card,
+.map-container .card,
+.additional-info .card {
+    border: none;
+    box-shadow: var(--card-shadow);
+    border-radius: 15px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 12px;
+    background: var(--light-bg);
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all var(--transition-speed) ease;
+}
+
+.social-link:hover {
+    background: var(--secondary-color);
+    color: white;
+    transform: translateX(10px);
+}
+
+.social-link i {
+    font-size: 1.5rem;
+    width: 30px;
+    margin-right: 15px;
+    transition: transform var(--transition-speed) ease;
+}
+
+.social-link:hover i {
+    transform: scale(1.1);
+}
+
+.social-link span {
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.social-link small {
+    margin-left: auto;
+    transition: color var(--transition-speed) ease;
+}
+
+.social-link:hover small {
+    color: rgba(255,255,255,0.8) !important;
+}
+
+.additional-info h5 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.additional-info h5 i {
+    color: var(--secondary-color);
+}
+
+.additional-info ul li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.additional-info ul li i {
+    margin-right: 10px;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease forwards;
+}
+
+.animate-fade-in-delay {
+    animation: fadeIn 1s ease 0.3s forwards;
+    opacity: 0;
+}
+
+.animate-fade-up {
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+}
+
+.animate-fade-up-delay {
+    animation: fadeUp 1s ease 0.3s forwards;
+    opacity: 0;
+}
+
+.animate-fade-up-delay-2 {
+    animation: fadeUp 1s ease 0.6s forwards;
+    opacity: 0;
+}
+
+.animate-fade-up-delay-3 {
+    animation: fadeUp 1s ease 0.9s forwards;
+    opacity: 0;
+}
+
+@media (max-width: 768px) {
+    .info-card {
+        margin-bottom: 20px;
+    }
+    
+    .contact-form-container {
+        margin-bottom: 30px;
+    }
+    
+    .map-container {
+        height: 300px;
+    }
+    
+    .map-container iframe {
+        height: 300px;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .social-link {
+        padding: 12px;
+    }
+    
+    .social-link small {
+        display: none;
+    }
+}
+</style>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Валидация телефона
+    const phone = document.getElementById('phone').value;
+    const phoneRegex = /^\+7\s?\(?\d{3}\)?\s?\d{3}[- ]?\d{2}[- ]?\d{2}$/;
+    if (phone && !phoneRegex.test(phone)) {
+        alert('Пожалуйста, введите корректный номер телефона в формате +7 (XXX) XXX-XX-XX');
+        return;
+    }
+    
+    // Здесь будет обработка отправки формы
+    alert('Спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.');
+    this.reset();
+});
+
+// Маска для телефона
+document.getElementById('phone').addEventListener('input', function(e) {
+    let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+    e.target.value = !x[2] ? x[1] : '+7 (' + x[2] + ') ' + (x[3] ? x[3] + '-' + x[4] : x[3]) + (x[5] ? '-' + x[5] : '');
+});
+</script>
+
+<%- include('partials/footer') %> 

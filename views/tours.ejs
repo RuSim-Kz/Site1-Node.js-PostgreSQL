@@ -1,0 +1,204 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-5">Доступные туры</h1>
+    <% if (typeof success !== 'undefined') { %>
+      <div class="alert alert-success text-center">Бронирование успешно создано!</div>
+    <% } %>
+    <% if (typeof error !== 'undefined') { %>
+      <div class="alert alert-danger text-center">Ошибка при бронировании. Попробуйте еще раз.</div>
+    <% } %>
+    <div class="tour-info-block mb-4 p-4 rounded shadow-sm bg-light">
+        <h2 class="h4 mb-3"><i class="fas fa-globe-europe text-primary me-2"></i>Путешествуйте с Pegas!</h2>
+        <p>
+            Мы предлагаем лучшие туры по всему миру для любого вкуса и бюджета. В нашем каталоге вы найдете как классические экскурсионные маршруты, так и уникальные авторские путешествия. 
+            <br><br>
+            <b>Почему выбирают нас?</b>
+            <ul>
+                <li><i class="fas fa-check-circle text-success me-1"></i> Только проверенные партнеры и отели</li>
+                <li><i class="fas fa-check-circle text-success me-1"></i> Гарантия лучшей цены</li>
+                <li><i class="fas fa-check-circle text-success me-1"></i> Индивидуальный подход к каждому клиенту</li>
+                <li><i class="fas fa-check-circle text-success me-1"></i> Круглосуточная поддержка на всех этапах поездки</li>
+                <li><i class="fas fa-check-circle text-success me-1"></i> Оформление виз и страховок</li>
+            </ul>
+            <b>Как забронировать тур?</b>
+            <ol>
+                <li>Выберите понравившийся тур из списка ниже</li>
+                <li>Нажмите кнопку <b>«Забронировать»</b></li>
+                <li>Заполните простую форму и дождитесь звонка нашего менеджера</li>
+            </ol>
+            <b>Путешествуйте легко и безопасно с Pegas!</b>
+        </p>
+    </div>
+    
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <% tours.forEach(tour => { %>
+            <div class="col">
+                <div class="card h-100 tour-card">
+                    <div class="tour-image-container">
+                        <img 
+                            src="<%= tour.image %>" 
+                            class="card-img-top" 
+                            alt="<%= tour.name %>"
+                        >
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title"><%= tour.name %></h5>
+                        <p class="card-text"><%= tour.description %></p>
+                        <ul class="list-unstyled tour-info-list mb-3">
+                            <li><i class="fas fa-calendar-alt text-primary me-2"></i> <b>Дата начала:</b> <%= tour.startDate || '15 июля 2024' %></li>
+                            <li><i class="fas fa-clock text-primary me-2"></i> <b>Длительность:</b> <%= tour.duration || '7 дней' %></li>
+                            <li><i class="fas fa-user-friends text-primary me-2"></i> <b>Мест:</b> <%= tour.availableTickets || 10 %></li>
+                            <li><i class="fas fa-plane-departure text-primary me-2"></i> <b>Отправление:</b> <%= tour.departureCity || 'Москва' %></li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price"><%= tour.price %> ₽</span>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookingModal" 
+                                    data-tour-id="<%= tour.id %>" data-tour-name="<%= tour.name %>">
+                                Забронировать
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+</div>
+
+<!-- Модальное окно бронирования -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content" id="bookingForm" method="POST" action="/bookings">
+      <div class="modal-header">
+        <h5 class="modal-title" id="bookingModalLabel">Бронирование тура</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="tourId" id="modalTourId">
+        <div class="mb-3">
+          <label for="modalTourName" class="form-label">Тур</label>
+          <input type="text" class="form-control" id="modalTourName" name="tourName" readonly>
+        </div>
+        <div class="mb-3">
+          <label for="name" class="form-label">Ваше имя</label>
+          <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <div class="mb-3">
+          <label for="phone" class="form-label">Телефон</label>
+          <input type="tel" class="form-control" id="phone" name="phone" required>
+        </div>
+        <div class="mb-3">
+          <label for="quantity" class="form-label">Количество человек</label>
+          <input type="number" class="form-control" id="quantity" name="quantity" min="1" value="1" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+        <button type="submit" class="btn btn-primary">Забронировать</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var bookingModal = document.getElementById('bookingModal');
+  bookingModal.addEventListener('show.bs.modal', function (event) {
+    var button = event.relatedTarget;
+    var tourId = button.getAttribute('data-tour-id');
+    var tourName = button.getAttribute('data-tour-name');
+    document.getElementById('modalTourId').value = tourId;
+    document.getElementById('modalTourName').value = tourName;
+  });
+});
+</script>
+
+<style>
+.tour-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tour-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.tour-image-container {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.tour-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.tour-card:hover .tour-image-container img {
+    transform: scale(1.1);
+}
+
+.sold-out-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(220, 53, 69, 0.9);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.tour-meta {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.tour-meta p {
+    margin-bottom: 0.5rem;
+}
+
+.tour-meta i {
+    width: 20px;
+    margin-right: 8px;
+    color: #0d6efd;
+}
+
+.card-footer {
+    padding: 1rem;
+}
+
+.btn i {
+    margin-right: 8px;
+}
+
+.tour-info-list li {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+}
+.tour-info-list i {
+    min-width: 22px;
+    font-size: 1.1em;
+}
+.tour-info-block ul, .tour-info-block ol {
+    margin-left: 1.2em;
+    margin-bottom: 0.5em;
+}
+.tour-info-block li {
+    margin-bottom: 0.3em;
+    font-size: 1.05em;
+}
+</style>
+
+<%- include('partials/footer') %> 

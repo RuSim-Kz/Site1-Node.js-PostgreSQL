@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас - Pegas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h1 class="display-4 fw-bold">О компании Pegas</h1>
+                <p class="lead">Ваш надежный партнер в мире путешествий</p>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <div class="about-image-container">
+                    <img src="/images/Иконка.png" alt="О компании Pegas" class="img-fluid rounded shadow">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h2 class="mb-4">Наша история</h2>
+                <p class="lead mb-4">Компания Pegas - это команда профессионалов, которая помогает людям осуществить их мечты о путешествиях.</p>
+                <p>Мы работаем на рынке туристических услуг более 10 лет и за это время помогли тысячам клиентов организовать незабываемые путешествия по всему миру.</p>
+                <p>Наша миссия - сделать путешествия доступными и комфортными для каждого, кто мечтает о новых впечатлениях и открытиях.</p>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h2>Наша команда</h2>
+                <p class="lead">Профессионалы, которые помогут вам организовать идеальное путешествие</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card team-card h-100">
+                    <div class="team-image-container">
+                        <img src="/images/Фнна Петрова.jpeg" class="card-img-top" alt="Анна Петрова">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Анна Петрова</h5>
+                        <p class="card-text text-muted">Генеральный директор</p>
+                        <p class="card-text">Более 15 лет опыта в туристическом бизнесе. Специалист по организации VIP-туров и эксклюзивных путешествий.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card team-card h-100">
+                    <div class="team-image-container">
+                        <img src="/images/Иван Смирнов.jpeg" class="card-img-top" alt="Иван Смирнов">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Иван Смирнов</h5>
+                        <p class="card-text text-muted">Руководитель отдела продаж</p>
+                        <p class="card-text">Эксперт по европейским направлениям. Поможет подобрать идеальный тур для вашей семьи или компании.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card team-card h-100">
+                    <div class="team-image-container">
+                        <img src="/images/Мария Иванова.jpeg" class="card-img-top" alt="Мария Иванова">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Мария Иванова</h5>
+                        <p class="card-text text-muted">Менеджер по работе с клиентами</p>
+                        <p class="card-text">Специалист по азиатским направлениям. Организует незабываемые путешествия в экзотические страны.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 text-center mb-4">
+                <h2>Почему выбирают нас</h2>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-medal fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Опыт и надежность</h5>
+                        <p class="card-text">Более 10 лет успешной работы на рынке туристических услуг</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-hand-holding-usd fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Лучшие цены</h5>
+                        <p class="card-text">Прямые контракты с отелями и авиакомпаниями</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Поддержка 24/7</h5>
+                        <p class="card-text">Всегда на связи с вами во время путешествия</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html> 

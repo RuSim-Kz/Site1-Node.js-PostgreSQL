@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Туристическое агентство</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Туристическое агентство</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tours">Туры</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">О нас</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/contacts">Контакты</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-6">
+                <h2>Свяжитесь с нами</h2>
+                <form id="contactForm" class="mt-4">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Ваше имя</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Телефон</label>
+                        <input type="tel" class="form-control" id="phone" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Сообщение</label>
+                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <h2>Контактная информация</h2>
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Адрес</h5>
+                        <p class="card-text">
+                            г. Москва, ул. Примерная, д. 123<br>
+                            Бизнес-центр "Турист", офис 456
+                        </p>
+                        
+                        <h5 class="card-title mt-4">Телефоны</h5>
+                        <p class="card-text">
+                            +7 (999) 123-45-67<br>
+                            +7 (999) 765-43-21
+                        </p>
+                        
+                        <h5 class="card-title mt-4">Email</h5>
+                        <p class="card-text">
+                            info@travelagency.ru<br>
+                            support@travelagency.ru
+                        </p>
+                        
+                        <h5 class="card-title mt-4">Режим работы</h5>
+                        <p class="card-text">
+                            Пн-Пт: 9:00 - 20:00<br>
+                            Сб-Вс: 10:00 - 18:00
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Мы в социальных сетях</h5>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="btn btn-outline-primary">Facebook</a>
+                            <a href="#" class="btn btn-outline-primary">Instagram</a>
+                            <a href="#" class="btn btn-outline-primary">Telegram</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-3">
+        <div class="container text-center">
+            <p>&copy; 2024 Туристическое агентство. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/contacts.js"></script>
+</body>
+</html> 

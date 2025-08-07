@@ -1,0 +1,97 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Оформление заказа</h3>
+                </div>
+                <div class="card-body">
+                    <% if (tour) { %>
+                        <div class="tour-info mb-4">
+                            <h4><%= tour.name %></h4>
+                            <p><%= tour.description %></p>
+                            <p><strong>Длительность:</strong> <%= tour.duration %> дней</p>
+                            <p><strong>Цена за билет:</strong> <%= tour.price %> ₽</p>
+                            <p><strong>Доступно билетов:</strong> <%= tour.availableTickets %></p>
+                        </div>
+
+                        <form action="/orders/create" method="POST" id="orderForm">
+                            <input type="hidden" name="tourId" value="<%= tour.id %>">
+                            
+                            <div class="mb-3">
+                                <label for="customerName" class="form-label">Ваше имя</label>
+                                <input type="text" class="form-control" id="customerName" name="customerName" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="customerEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="customerEmail" name="customerEmail" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="customerPhone" class="form-label">Телефон</label>
+                                <input type="tel" class="form-control" id="customerPhone" name="customerPhone" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="quantity" class="form-label">Количество билетов</label>
+                                <input type="number" class="form-control" id="quantity" name="quantity" 
+                                       min="1" max="<%= tour.availableTickets %>" required>
+                                <div class="form-text">Максимальное количество: <%= tour.availableTickets %></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Итого к оплате:</label>
+                                <h4 id="totalPrice">0 ₽</h4>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Оформить заказ</button>
+                                <a href="/tours" class="btn btn-secondary">Вернуться к турам</a>
+                            </div>
+                        </form>
+                    <% } else { %>
+                        <div class="alert alert-danger">
+                            Тур не найден
+                        </div>
+                        <div class="text-center">
+                            <a href="/tours" class="btn btn-primary">Вернуться к турам</a>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const quantityInput = document.getElementById('quantity');
+    const totalPriceElement = document.getElementById('totalPrice');
+    const pricePerTicket = <%= tour ? tour.price : 0 %>;
+
+    function updateTotalPrice() {
+        const quantity = parseInt(quantityInput.value) || 0;
+        const total = quantity * pricePerTicket;
+        totalPriceElement.textContent = `${total.toLocaleString()} ₽`;
+    }
+
+    quantityInput.addEventListener('input', updateTotalPrice);
+    updateTotalPrice();
+
+    // Валидация формы
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        const quantity = parseInt(quantityInput.value);
+        const maxTickets = <%= tour ? tour.availableTickets : 0 %>;
+
+        if (quantity > maxTickets) {
+            e.preventDefault();
+            alert(`Максимальное количество билетов: ${maxTickets}`);
+        }
+    });
+});
+</script>
+
+<%- include('partials/footer') %> 
